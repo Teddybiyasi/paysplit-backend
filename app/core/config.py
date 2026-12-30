@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -50,6 +51,17 @@ class Settings(BaseSettings):
     transfer_max_attempts: int = 3
 
     verified_max_transfer_kobo: int = 500_000_000
+
+    @field_validator("database_url")
+    @classmethod
+    def normalize_database_url(cls, value: str) -> str:
+        # Render (and many hosts) hand out postgres:// or postgresql:// URLs.
+        # SQLAlchemy needs the psycopg v3 driver name in the scheme.
+        if value.startswith("postgres://"):
+            value = "postgresql://" + value[len("postgres://"):]
+        if value.startswith("postgresql://"):
+            value = "postgresql+psycopg://" + value[len("postgresql://"):]
+        return value
 
     @property
     def cors_origin_list(self) -> list[str]:

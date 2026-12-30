@@ -1,12 +1,22 @@
+databases:
+  - name: paysplit-db
+    plan: free
+    region: oregon
+    postgresMajorVersion: "17"
+
 services:
   - type: web
     name: paysplit-api
     runtime: docker
     plan: free
+    region: oregon
+    branch: master
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
-        sync: false   # Neon connection string, e.g. postgresql+psycopg://USER:PASSWORD@HOST/DB?sslmode=require
+        fromDatabase:
+          name: paysplit-db
+          property: connectionString
       - key: JWT_SECRET
         generateValue: true
       - key: PII_ENCRYPTION_KEY
@@ -23,18 +33,20 @@ services:
         value: hepaid
       - key: HEPAID_SECRET_KEY
         sync: false
-      - key: HEPAID_WEBHOOK_SECRET
-        sync: false
+      - key: HEPAID_BASE_URL
+        value: https://hepaid-be-dev-14573850302.europe-west1.run.app/v1
       - key: KYC_PROVIDER
-        value: dojah
-      - key: DOJAH_APP_ID
-        sync: false
-      - key: DOJAH_SECRET_KEY
-        sync: false
-      - key: DOJAH_WEBHOOK_SECRET
-        sync: false
+        value: sandbox
       - key: EMAIL_PROVIDER
         value: zeptomail
+      - key: SMTP_HOST
+        value: smtp.zeptomail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURITY
+        value: tls
+      - key: SMTP_USERNAME
+        value: emailapikey
       - key: SMTP_PASSWORD
         sync: false
       - key: EMAIL_FROM
