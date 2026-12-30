@@ -2,13 +2,13 @@
   "info": {
     "_postman_id": "8455f265-b72f-5e38-9e03-3c6a37b000e4",
     "name": "PaySplit API",
-    "description": "PaySplit backend collection. Set base_url, user_email and user_password. Login saves user_token automatically. Admin login saves admin_token. All amounts are integer kobo.",
+    "description": "PaySplit backend collection. base_url defaults to the live Render API https://paysplit-api-ugkk.onrender.com. For a local server, set base_url to http://localhost:8000. Set user_email and user_password. On the live deployment, signup sends a verification token by email (ZeptoMail); paste it into verification_token before Verify email, because login is blocked until the email is verified. Login saves user_token automatically. Admin login saves admin_token. All amounts are integer kobo.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "base_url",
-      "value": "http://localhost:8000"
+      "value": "https://paysplit-api-ugkk.onrender.com"
     },
     {
       "key": "user_email",

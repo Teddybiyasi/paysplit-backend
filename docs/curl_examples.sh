@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 # PaySplit API walkthrough with curl.
-# Requires: curl, jq. Start the API with PAYMENT_PROVIDER=sandbox KYC_PROVIDER=sandbox EMAIL_PROVIDER=console
-# so verification tokens are printed in the server log / console adapter.
+# Requires: curl, jq.
+# Live (https://paysplit-api-ugkk.onrender.com): the verification token arrives by email via ZeptoMail.
+# Local: start the API with PAYMENT_PROVIDER=sandbox KYC_PROVIDER=sandbox EMAIL_PROVIDER=console.
+# The console adapter keeps outgoing mail in memory; it is not printed in the server log.
 #
-# Usage: BASE_URL=http://localhost:8000 VERIFY_TOKEN=<token from email> bash docs/curl_examples.sh
+# Defaults to the live Render API. Override BASE_URL for a local server.
+# Usage (live):  VERIFY_TOKEN=<token from the verification email> bash docs/curl_examples.sh
+# Usage (local): BASE_URL=http://localhost:8000 VERIFY_TOKEN=<token> bash docs/curl_examples.sh
 set -euo pipefail
 
-BASE_URL="${BASE_URL:-http://localhost:8000}"
+BASE_URL="${BASE_URL:-https://paysplit-api-ugkk.onrender.com}"
 API="$BASE_URL/api/v1"
 EMAIL="${EMAIL:-ada+$(date +%s)@example.com}"
 PASSWORD="${PASSWORD:-Password123}"

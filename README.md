@@ -6,6 +6,16 @@ PaySplit automatically distributes a confirmed salary payment into purpose-based
 - Money is always **integer kobo**. No floats are used for money.
 - Providers sit behind ports: `VerificationProvider` (Dojah for Nigeria, international stub), `PaymentProvider` (HePaid), `EmailProvider` (ZeptoMail SMTP).
 
+## Live Deployment & Demo
+
+- Live API: https://paysplit-api-ugkk.onrender.com
+- Interactive Swagger docs: https://paysplit-api-ugkk.onrender.com/docs
+- OpenAPI spec: [`docs/openapi.json`](docs/openapi.json) and https://paysplit-api-ugkk.onrender.com/openapi.json
+- Postman collection: [`docs/paysplit.postman_collection.json`](docs/paysplit.postman_collection.json) (defaults to the live URL; set `base_url` to `http://localhost:8000` for local)
+- curl walkthrough: [`docs/curl_examples.sh`](docs/curl_examples.sh) (defaults to the live URL; `BASE_URL=http://localhost:8000` for local)
+- Tool-choice writeup: [`docs/TOOL_CHOICES.md`](docs/TOOL_CHOICES.md)
+- Demo video (3:30, 1280x720): [`docs/paysplit_demo.mp4`](docs/paysplit_demo.mp4)
+
 ## Architecture
 
 ```
