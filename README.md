@@ -139,9 +139,18 @@ Tests run against PostgreSQL (`paysplit_test` by default, override with `DATABAS
 - `docs/curl_examples.sh` — curl walkthrough
 - `docs/TOOL_CHOICES.md` — tool-choice writeup
 
-## Deployment (Render + Neon)
+## Live deployment
 
-1. Create a Neon Postgres database and copy its connection string, using the `postgresql+psycopg://` scheme and `sslmode=require`.
+- API: https://paysplit-api-ugkk.onrender.com
+- Swagger UI: https://paysplit-api-ugkk.onrender.com/docs
+- OpenAPI: https://paysplit-api-ugkk.onrender.com/openapi.json
+- Health: https://paysplit-api-ugkk.onrender.com/health
+
+The live service runs on Render (free web service `paysplit-api`) with a free Render PostgreSQL database (`paysplit-db`). `KYC_PROVIDER` is `sandbox` until Dojah sandbox keys are added.
+
+## Deployment (Render + PostgreSQL)
+
+1. Create a Render PostgreSQL database (or Neon) and set `DATABASE_URL`. Render and Neon may supply `postgres://` or `postgresql://`; the app rewrites those to `postgresql+psycopg://`.
 2. Create a Render Web Service from this repo (Docker). `render.yaml` lists the environment variables; secrets are entered in the Render dashboard.
 3. Set `PAYMENT_PROVIDER=hepaid`, `KYC_PROVIDER=dojah`, `EMAIL_PROVIDER=zeptomail` and the provider credentials.
 4. Register webhooks: HePaid → `https://<app>.onrender.com/api/v1/webhooks/hepaid`; Dojah (`kyc_widget`) → `https://<app>.onrender.com/api/v1/webhooks/dojah`.

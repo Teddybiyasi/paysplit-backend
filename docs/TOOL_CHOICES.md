@@ -38,7 +38,7 @@ The `RegionRouter` picks the adapter from the user's country. An `InternationalK
 
 ## Email: ZeptoMail SMTP
 
-ZeptoMail credentials were provided with the brief. The adapter uses Python's standard `smtplib` against `smtp.zeptomail.com` on port 587 (STARTTLS) or 465 (SSL). Email failures are logged and never roll back a financial transaction. A console adapter is used locally.
+ZeptoMail credentials were provided with the brief. The adapter sends through ZeptoMail's HTTPS API (`https://api.zeptomail.com/v1.1/email`) using the brief's SMTP send-mail token, because Render free web services block outbound SMTP ports 25, 465 and 587. If the API call fails, it falls back to `smtplib` against `smtp.zeptomail.com` on port 587 (STARTTLS) or 465 (SSL). Email failures are logged and never roll back a financial transaction. A console adapter is used locally.
 
 ## Scheduling: APScheduler
 

@@ -6,6 +6,8 @@ import ssl
 from email.message import EmailMessage
 from email.utils import formataddr
 
+import httpx
+
 from app.ports.email import EmailProvider
 
 logger = logging.getLogger(__name__)
@@ -28,7 +30,46 @@ class ZeptoMailSmtpEmailProvider(EmailProvider):
         self.from_name = from_name
         self.timeout = timeout
 
+    def _send_api(self, to: str, subject: str, text: str, html: str | None = None) -> bool:
+        """Send over ZeptoMail's HTTPS API.
+
+        Render's free web services block outbound SMTP ports 25, 465 and 587,
+        so the HTTP API is the path that works on the free plan. The SMTP
+        password from the brief is the same send-mail token the API accepts.
+        """
+        token = self.password.strip()
+        if token.lower().startswith("zoho-enczapikey "):
+            token = token.split(" ", 1)[1].strip()
+        payload: dict = {
+            "from": {"address": self.from_email, "name": self.from_name},
+            "to": [{"email_address": {"address": to}}],
+            "subject": subject,
+            "textbody": text,
+        }
+        if html:
+            payload["htmlbody"] = html
+        try:
+            response = httpx.post(
+                "https://api.zeptomail.com/v1.1/email",
+                headers={
+                    "Authorization": f"Zoho-enczapikey {token}",
+                    "Accept": "application/json",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=self.timeout,
+            )
+            if response.status_code < 300:
+                return True
+            logger.warning("zeptomail api send failed: HTTP %s", response.status_code)
+            return False
+        except Exception as exc:
+            logger.warning("zeptomail api send failed: %s", exc.__class__.__name__)
+            return False
+
     def send(self, to: str, subject: str, text: str, html: str | None = None) -> bool:
+        if self._send_api(to, subject, text, html):
+            return True
         msg = EmailMessage()
         msg["From"] = formataddr((self.from_name, self.from_email))
         msg["To"] = to
